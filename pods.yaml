@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web1
+  labels:
+    app: web-service
+    version: v1
+spec:
+  containers:
+  - name: nginx
+    image: nginx:alpine
+    ports:
+    - containerPort: 80
+    command: ["/bin/sh"]
+    args: ["-c", "echo '<h1>Web1 Test</h1><p>Pod: web1</p>' > /usr/share/nginx/html/index.html && nginx -g 'daemon off;'"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web2
+  labels:
+    app: web-service
+    version: v2
+spec:
+  containers:
+  - name: nginx
+    image: nginx:alpine
+    ports:
+    - containerPort: 80
+    command: ["/bin/sh"]
+    args: ["-c", "echo '<h1>Web2 Test</h1><p>Pod: web2</p>' > /usr/share/nginx/html/index.html && nginx -g 'daemon off;'"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web3
+  labels:
+    app: web-service
+    version: v3
+spec:
+  containers:
+  - name: nginx
+    image: nginx:alpine
+    ports:
+    - containerPort: 80
+    command: ["/bin/sh"]
+    args: ["-c", "echo '<h1>Web3 Test</h1><p>Pod: web3</p>' > /usr/share/nginx/html/index.html && nginx -g 'daemon off;'"]
