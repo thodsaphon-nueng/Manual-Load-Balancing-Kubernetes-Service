@@ -41,6 +41,7 @@ kubectl get pod web1 -o jsonpath='{.status.podIP}'
 kubectl get pod web2 -o jsonpath='{.status.podIP}'
 kubectl get pod web3 -o jsonpath='{.status.podIP}'
 ```
+<img width="1912" height="478" alt="Image" src="https://github.com/user-attachments/assets/ec9cb579-e998-47f4-ab61-d4ce75bed512" />
 
 ## ส่วนที่ 1: Load Balancing แบบ iptables
 
@@ -97,6 +98,7 @@ curl $WEB1_IP
 curl $WEB2_IP
 curl $WEB3_IP
 ```
+<img width="1912" height="611" alt="Image" src="https://github.com/user-attachments/assets/9d505f5b-c709-48fd-a21d-1e5b780f0fdf" />
 
 ### ล้างข้อมูล iptables Rules
 
@@ -168,6 +170,7 @@ sudo ipvsadm -Ln
 ```bash
 curl -s http://${SERVICE_IP}:80
 ```
+<img width="1912" height="727" alt="Image" src="https://github.com/user-attachments/assets/1d57c789-bacf-499b-b416-dda542fb7970" />
 
 ### ล้างข้อมูลการตั้งค่า IPVS
 
@@ -227,6 +230,7 @@ lsmod | grep ip_vs
 # ตรวจสอบ connections
 sudo netstat -tulpn | grep :80
 ```
+
 
 
 
